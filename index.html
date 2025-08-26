@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <section class="mainContent">
+        <header class="header">
+            <h1>Cadastro de funcionários</h1>
+        </header>
+        <div class="content">
+            <form action="">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="data">Data de Nascimento:</label>
+                <input type="date" id="data" name="data" required>
+                <label for="filhos">Número de Filhos:</label>
+                <input type="number" id="filhos" name="filhos" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="position">Cargo:</label>
+                <input type="text" id="position" name="position" required>
+                <label for="salary">Salário:</label>
+                <input type="text" id="salary" name="salary" required>
+                <label for="department">Departamento:</label>
+                <input type="text" id="department" name="department" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+        <footer class="footer">
+            <p>&copy; 2023 - Todos os direitos reservados</p>
+        </footer>
+    </section>
+    <script>
+    const form = document.querySelector('form');
+    form.addEventListener('submit', async (e) => {
+        // Previne o comportamento padrão de recarregar a página
+        e.preventDefault();
+
+        // Converte os dados do formulário em um objeto JSON
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+       try {
+            const response = await fetch('http://localhost:3000/funcionarios', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                console.log('Funcionário cadastrado com sucesso!', result);
+                alert('Funcionário cadastrado com sucesso!');
+                form.reset();
+            } else {
+                console.error('Erro ao cadastrar:', result.error);
+                alert('Erro: ' + result.error);
+            }
+        } catch (error) {
+            console.error('Erro de rede ou servidor:', error);
+            alert('Erro de conexão com o servidor.');
+        }
+    });
+</script>
+</body>
+</html>
